@@ -16,23 +16,27 @@
     .now-page a.now-navy,
     .now-page button.now-navy { background: #181E4E; color: #fff; border: 1px solid #181E4E; cursor: pointer; }
     .now-page a.now-brand, .now-brand { color: #fff; font-weight: 700; letter-spacing: 0.08em; }
-    .now-header { background: #181E4E; }
-    .now-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 74px; }
-    .now-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+    .now-header { background: #181E4E; position: relative; }
+    .now-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 74px; flex-wrap: nowrap; }
+    .now-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; flex: 0 0 auto; }
     .now-mark { width: 28px; height: 28px; border-radius: 50%; background: #61efb3; color: #181E4E; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
-    .now-nav { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
-    .now-nav a { color: #fff; font-size: 14px; }
-    .now-btn { display: inline-block; padding: 10px 18px; border-radius: 4px; font-size: 14px; font-weight: 500; }
-    .now-hero { background: #181E4E; padding: 36px 0 0; position: relative; }
-    .now-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    .now-hero h1 { margin: 0 0 16px; color: #fff; font-size: 46px; line-height: 1.15; font-weight: 700; }
+    .now-menu-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .now-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+    .now-nav { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; flex-wrap: nowrap; }
+    .now-nav a { color: #fff; font-size: 14px; white-space: nowrap; }
+    .now-btn { display: inline-block; width: auto; padding: 10px 18px; border-radius: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .now-header .now-btn.now-green { flex: 0 0 auto; width: auto; }
+    .now-hero { background: #181E4E; padding: 18px 0 0; position: relative; }
+    .now-hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
+    .now-hero h1 { margin: 0 0 16px; color: #fff; font-size: 56px; line-height: 1.45; font-weight: 700; }
     .now-hero p { color: #fff; max-width: 520px; line-height: 1.6; }
-    .now-hero-actions { display: flex; gap: 12px; margin-top: 26px; }
-    .now-hero-photo { position: relative; }
+    .now-hero-actions { display: flex; flex-wrap: nowrap; gap: 12px; margin-top: 26px; }
+    .now-hero-actions .now-btn { width: auto; flex: 0 0 auto; }
+    .now-hero-photo { display: flex; flex-direction: column; align-items: flex-end; width: min(320px, 100%); margin-left: auto; }
     .now-hero-photo img.now-host { width: 100%; height: auto; display: block; }
-    .now-player { display: block; width: min(280px, 80%); margin: -28px auto 0; position: relative; z-index: 2; }
-    .now-bars { display: block; width: 100%; height: 92px; object-fit: cover; mix-blend-mode: screen; margin-top: 10px; }
-    .now-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: center; padding: 28px 0 10px; background: #fff; }
+    .now-player { display: block; width: 100%; height: auto; margin: 12px 0 0; position: static; }
+    .now-bars { display: block; width: 100%; height: 42px; object-fit: cover; mix-blend-mode: screen; margin-top: 6px; }
+    .now-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: center; padding: 14px 0 8px; background: #fff; }
     .now-logos img { max-width: 150px; width: 100%; height: 42px; object-fit: contain; margin: 0 auto; display: block; }
     .now-block { padding: 64px 0 20px; }
     .now-block h2 { margin: 0 0 10px; font-size: 36px; font-weight: 700; }
@@ -69,27 +73,50 @@
     .now-card .now-per, .now-card .now-blurb { text-align: center; color: #737272; }
     .now-page .now-card .now-per, .now-page .now-card .now-blurb { color: #737272; }
     .now-card ul { margin: 16px 0 0; padding: 0; list-style: none; }
-    .now-card li { margin: 10px 0; color: #181E4E; }
-    .now-update { background: #181E4E; padding: 70px 0; position: relative; overflow: hidden; }
+    .now-card li { display: flex; align-items: center; gap: 10px; margin: 12px 0; color: #181E4E; }
+    .now-card li::before { content: ""; width: 14px; height: 14px; border: 2px solid #181E4E; border-radius: 50%; flex: 0 0 14px; background: transparent; }
+    .now-card li:nth-child(n+3)::before { background: #181E4E; }
+    .now-update { background: #181E4E; padding: 36px 0 48px; position: relative; overflow: hidden; }
+    .now-update-stage { position: relative; min-height: 380px; }
+    .now-update-copy { position: relative; z-index: 1; max-width: 520px; margin: 48px auto; }
     .now-update h2 { color: #fff; text-align: center; font-size: 32px; }
     .now-update p { color: #fff; text-align: center; }
-    .now-faces { display: flex; justify-content: center; gap: 18px; margin-bottom: 18px; }
-    .now-faces img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
-    .now-mail { display: flex; justify-content: center; gap: 0; max-width: 460px; margin: 22px auto 0; }
-    .now-mail input { flex: 1; border: 0; padding: 12px 14px; color: #181E4E; }
+    .now-face { position: absolute; border-radius: 50%; object-fit: cover; }
+    .now-face-1 { width: 78px; height: 78px; top: 8px; left: 0; }
+    .now-face-2 { width: 56px; height: 56px; top: 42%; left: 4%; }
+    .now-face-3 { width: 70px; height: 70px; bottom: 18px; left: 16%; }
+    .now-face-4 { width: 64px; height: 64px; bottom: 0; left: 34%; }
+    .now-face-5 { width: 92px; height: 92px; top: 0; right: 0; }
+    .now-face-6 { width: 62px; height: 62px; top: 46%; right: 2%; }
+    .now-face-7 { width: 80px; height: 80px; bottom: 12px; right: 14%; }
+    .now-mail { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; max-width: 520px; margin: 22px auto 0; background: #fff; }
+    .now-mail input { flex: 1 1 auto; min-width: 0; border: 0; padding: 12px 14px; color: #181E4E; }
+    .now-mail button.now-navy { flex: 0 0 auto; white-space: nowrap; border-radius: 0; }
     .now-footer { background: #10142b; color: #fff; padding: 48px 0 18px; }
-    .now-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 18px; }
+    .now-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px; }
     .now-footer h3, .now-footer p, .now-footer a, .now-footer li { color: #fff; }
     .now-footer h3 { font-size: 16px; margin: 0 0 12px; }
     .now-footer ul { list-style: none; margin: 0; padding: 0; }
-    .now-footer li { margin: 8px 0; font-size: 14px; }
+    .now-footer li { display: block; margin: 0; font-size: 14px; }
+    .now-foot-link { display: block; padding: 10px 0; color: #fff; }
+    .now-social { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+    .now-social a { display: inline-flex; width: 36px; height: 36px; color: #fff; }
+    .now-social svg { width: 36px; height: 36px; display: block; fill: currentColor; }
     .now-legal { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 14px; font-size: 12px; }
     .now-page .now-legal p, .now-page .now-legal a { color: #c9c9d4; font-size: 12px; }
     @media (max-width: 900px) {
-        .now-hero-grid, .now-week, .now-eps, .now-reg, .now-set, .now-footer-grid, .now-logos { grid-template-columns: 1fr 1fr; }
+        .now-hero-grid { grid-template-columns: 1fr; }
+        .now-week, .now-eps, .now-reg, .now-set, .now-footer-grid, .now-logos { grid-template-columns: 1fr 1fr; }
         #now-weekly:checked ~ .now-set-weekly, #now-monthly:checked ~ .now-set-monthly { grid-template-columns: 1fr; }
-        .now-hero h1 { font-size: 34px; }
-        .now-bar, .now-legal { display: grid; }
+        .now-hero h1 { font-size: 32px; line-height: 1.2; color: #fff; }
+        .now-hero-photo { width: min(260px, 72%); margin: 12px auto 0; align-items: center; }
+        .now-legal { display: grid; }
+        .now-bar { display: flex; flex-wrap: nowrap; }
+        .now-nav { display: none; }
+        .now-toggle { display: inline-flex; }
+        #now-menu:checked ~ .now-nav { display: flex; position: absolute; top: 74px; left: 0; right: 0; z-index: 4; flex-direction: column; gap: 12px; padding: 14px 20px 18px; background: #181E4E; }
+        .now-header .now-btn.now-green, .now-hero-actions .now-btn { width: auto; max-width: none; }
+        .now-face-1, .now-face-2, .now-face-3, .now-face-4, .now-face-5, .now-face-6, .now-face-7 { width: 46px; height: 46px; }
     }
 </style>
 @endsection
@@ -99,6 +126,7 @@
     <header class="now-header now-on-navy">
         <div class="now-wrap now-bar">
             <a class="now-brand" href="{{ site_url() }}"><span class="now-mark">)))</span> NOWDKIES</a>
+            <input class="now-menu-input" id="now-menu" type="checkbox" aria-label="Menu">
             <ul class="now-nav">
                 <li><a href="{{ site_url() }}">Home</a></li>
                 <li><a href="{{ site_url() }}episodes">Episodes</a></li>
@@ -106,13 +134,14 @@
                 <li><a href="{{ site_url() }}#pricing">Pricing</a></li>
             </ul>
             <a class="now-btn now-green" href="{{ site_url() }}episodes">Start Listening</a>
+            <label class="now-toggle" for="now-menu" aria-label="Menu">☰</label>
         </div>
     </header>
 
     <section class="now-hero now-on-navy">
         <div class="now-wrap now-hero-grid">
             <div>
-                <h1>A Podcast To Discuss All Things Related To The Workplace.</h1>
+                <h1>A Podcast To Discuss<br>All Things Related To<br>The Workplace.</h1>
                 <p>We Are must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system.</p>
                 <div class="now-hero-actions">
                     <a class="now-btn now-green" href="{{ site_url() }}episodes">Start Listening</a>
@@ -205,9 +234,9 @@
                 <label for="now-monthly">Monthly</label>
             </div>
             <div class="now-set now-set-weekly">
-                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount">$24</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount">$24</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount">$100</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount">$80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount">$120</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount">$260</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
             </div>
             <div class="now-set now-set-monthly">
                 <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount">$80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
@@ -218,22 +247,22 @@
     </section>
 
     <section class="now-update now-on-navy">
-        <div class="now-wrap">
-            <div class="now-faces">
-                <img src="{{ template_asset('img/now/face-1.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-2.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-3.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-4.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-5.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-6.png') }}" alt="">
-                <img src="{{ template_asset('img/now/face-7.png') }}" alt="">
+        <div class="now-wrap now-update-stage">
+            <img class="now-face now-face-1" src="{{ template_asset('img/now/face-1.png') }}" alt="">
+            <img class="now-face now-face-2" src="{{ template_asset('img/now/face-2.png') }}" alt="">
+            <img class="now-face now-face-3" src="{{ template_asset('img/now/face-3.png') }}" alt="">
+            <img class="now-face now-face-4" src="{{ template_asset('img/now/face-4.png') }}" alt="">
+            <img class="now-face now-face-5" src="{{ template_asset('img/now/face-5.png') }}" alt="">
+            <img class="now-face now-face-6" src="{{ template_asset('img/now/face-6.png') }}" alt="">
+            <img class="now-face now-face-7" src="{{ template_asset('img/now/face-7.png') }}" alt="">
+            <div class="now-update-copy">
+                <h2>New episodes Will always Updated regularly</h2>
+                <p>Waste of resources our competitors are juping the shark for to be inspired is to something else.</p>
+                <form class="now-mail" action="{{ site_url() }}" method="get">
+                    <input type="email" name="email" placeholder="Enter your email address" aria-label="Email">
+                    <button class="now-btn now-navy" type="submit">Contact Now</button>
+                </form>
             </div>
-            <h2>New episodes Will always Updated regularly</h2>
-            <p>Waste of resources our competitors are juping the shark for to be inspired is to something else.</p>
-            <form class="now-mail" action="{{ site_url() }}" method="get">
-                <input type="email" name="email" placeholder="Enter your email address" aria-label="Email">
-                <button class="now-btn now-navy" type="submit">Contact Now</button>
-            </form>
         </div>
     </section>
 
@@ -242,11 +271,17 @@
             <div>
                 <a class="now-brand" href="{{ site_url() }}"><span class="now-mark">)))</span> NOWDKIES</a>
                 <p>This text is set by default and is suitable for edit in real time.</p>
+                <div class="now-social">
+                    <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a>
+                    <a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7.4c-.6.3-1.2.4-1.9.5.7-.4 1.2-1 1.4-1.8-.6.4-1.3.7-2.1.8A3.2 3.2 0 0 0 12 9.3c0 .3 0 .5.1.7-2.7-.1-5.1-1.4-6.7-3.4-.3.5-.4 1-.4 1.6 0 1.1.6 2.1 1.4 2.7-.5 0-1-.2-1.5-.4v.1c0 1.6 1.1 2.9 2.6 3.2-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.3 1.6 2.2 3 2.3A6.5 6.5 0 0 1 4 17.6 9.1 9.1 0 0 0 9 19c6 0 9.3-5 9.3-9.3v-.4c.6-.5 1.2-1.1 1.7-1.9z"/></svg></a>
+                    <a href="https://youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg></a>
+                    <a href="https://instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.6 4.6 0 0 0 12 7.4zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3zm5.8-8.9a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1zM21 8.3a6.3 6.3 0 0 0-1.7-4.5A6.3 6.3 0 0 0 14.8 2H9.2A6.3 6.3 0 0 0 4.7 3.8 6.3 6.3 0 0 0 3 8.3v5.6a6.3 6.3 0 0 0 1.7 4.5A6.3 6.3 0 0 0 9.2 22h5.6a6.3 6.3 0 0 0 4.5-1.7A6.3 6.3 0 0 0 21 13.9zM19.2 16a3.6 3.6 0 0 1-2 2 3.6 3.6 0 0 1-2.4.6H9.2a3.6 3.6 0 0 1-2.4-.6 3.6 3.6 0 0 1-2-2 3.6 3.6 0 0 1-.6-2.4V8.3a3.6 3.6 0 0 1 .6-2.4 3.6 3.6 0 0 1 2-2A3.6 3.6 0 0 1 9.2 3.3h5.6a3.6 3.6 0 0 1 2.4.6 3.6 3.6 0 0 1 2 2 3.6 3.6 0 0 1 .6 2.4z"/></svg></a>
+                </div>
             </div>
-            <div><h3>What We Do</h3><ul><li>Web Design</li><li>App Design</li><li>Social Media Manage</li><li>Market Analysis Project</li></ul></div>
-            <div><h3>Company</h3><ul><li>About Us</li><li>Career</li><li>Team</li><li>Become Investor</li></ul></div>
-            <div><h3>Support</h3><ul><li>FAQ</li><li>Policy</li><li>Business</li><li>Services</li></ul></div>
-            <div><h3>Contact</h3><ul><li>WhatsApp</li><li>Support 24</li><li>Call Us</li><li>Questions</li></ul></div>
+            <div><h3>What We Do</h3><ul><li><a class="now-foot-link" href="{{ site_url() }}">Web Design</a></li><li><a class="now-foot-link" href="{{ site_url() }}">App Design</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Social Media Manage</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Market Analysis Project</a></li></ul></div>
+            <div><h3>Company</h3><ul><li><a class="now-foot-link" href="{{ site_url() }}">About Us</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Career</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Team</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Become Investor</a></li></ul></div>
+            <div><h3>Support</h3><ul><li><a class="now-foot-link" href="{{ site_url() }}">FAQ</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Policy</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Business</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Services</a></li></ul></div>
+            <div><h3>Contact</h3><ul><li><a class="now-foot-link" href="{{ site_url() }}">WhatsApp</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Support 24</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Call Us</a></li><li><a class="now-foot-link" href="{{ site_url() }}">Questions</a></li></ul></div>
         </div>
         <div class="now-wrap now-legal">
             <p>© All Rights Reserved. Your Website Design</p>
