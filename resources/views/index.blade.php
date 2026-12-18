@@ -3,6 +3,7 @@
 @section('head')
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap">
 <style>
+    html, body.Merry { overflow-x: hidden; }
     body.Merry .navigation-holder,
     body.Merry .footer-background { display: none !important; }
     .now-page { background: #fff; color: #181E4E; font-family: Poppins, "Segoe UI", sans-serif; }
@@ -23,18 +24,18 @@
     .now-menu-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     .now-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
     .now-nav { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; flex-wrap: nowrap; }
-    .now-nav a { color: #fff; font-size: 14px; white-space: nowrap; }
-    .now-btn { display: inline-block; width: auto; padding: 10px 18px; border-radius: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-    .now-header .now-btn.now-green { flex: 0 0 auto; width: auto; }
+    .now-nav a { color: #fff; font-size: 16px; white-space: nowrap; }
+    .now-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: auto; padding: 10px 18px; border-radius: 4px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .now-header .now-btn.now-green { flex: 0 0 auto; width: 218px; height: 58px; padding: 0; font-size: 20px; }
     .now-hero { background: #181E4E; padding: 18px 0 0; position: relative; }
     .now-hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
-    .now-hero h1 { margin: 0 0 16px; color: #fff; font-size: 56px; line-height: 1.45; font-weight: 700; }
+    .now-hero h1 { margin: 0 0 16px; color: #fff; font-size: 62px; line-height: 124px; font-weight: 700; width: 522px; max-width: 100%; white-space: nowrap; }
     .now-hero p { color: #fff; max-width: 520px; line-height: 1.6; }
     .now-hero-actions { display: flex; flex-wrap: nowrap; gap: 12px; margin-top: 26px; }
     .now-hero-actions .now-btn { width: auto; flex: 0 0 auto; }
-    .now-hero-photo { display: flex; flex-direction: column; align-items: flex-end; width: min(320px, 100%); margin-left: auto; }
-    .now-hero-photo img.now-host { width: 100%; height: auto; display: block; }
-    .now-player { display: block; width: 100%; height: auto; margin: 12px 0 0; position: static; }
+    .now-hero-photo { position: relative; display: block; width: 364px; margin-left: auto; }
+    .now-hero-photo img.now-host { width: 364px; height: 550px; object-fit: cover; object-position: center top; display: block; }
+    .now-player { display: block; position: absolute; left: 0; top: 496px; width: 364px; height: 69px; margin: 0; object-fit: cover; }
     .now-bars { display: block; width: 100%; height: 42px; object-fit: cover; mix-blend-mode: screen; margin-top: 6px; }
     .now-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: center; padding: 14px 0 8px; background: #fff; }
     .now-logos img { max-width: 150px; width: 100%; height: 42px; object-fit: contain; margin: 0 auto; display: block; }
@@ -44,7 +45,8 @@
     .now-page p.now-muted { color: #737272; }
     .now-week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
     .now-week article { border: 2px solid #181E4E; padding: 10px 10px 18px; }
-    .now-week img.now-cover, .now-eps img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .now-week img.now-cover { width: 229px; height: 350px; object-fit: cover; display: block; }
+    .now-eps img { width: 210px; height: 350px; object-fit: cover; display: block; }
     .now-wave { display: block; width: 70%; height: 28px; object-fit: contain; margin: 14px auto; mix-blend-mode: multiply; }
     .now-week h3, .now-eps h3 { margin: 8px 0; font-size: 16px; font-weight: 600; text-align: left; }
     .now-week p { margin: 0; color: #737272; font-size: 14px; text-align: left; }
@@ -67,9 +69,13 @@
     .now-set { display: none; grid-template-columns: repeat(3, 1fr); gap: 22px; text-align: left; }
     #now-weekly:checked ~ .now-set-weekly,
     #now-monthly:checked ~ .now-set-monthly { display: grid; }
-    .now-card { border: 1px solid #181E4E; padding: 22px 18px 26px; }
+    .now-card { border: 1px solid #181E4E; padding: 22px 18px 26px; display: flex; flex-direction: column; }
     .now-pill { display: inline-block; background: #181E4E; color: #fff; font-size: 12px; padding: 4px 10px; }
-    .now-card .now-amount { margin: 14px 0 0; font-size: 40px; font-weight: 700; text-align: center; }
+    .now-card .now-amount { margin: 14px 0 0; font-size: 50px; font-weight: 700; text-align: center; color: #181E4E; }
+    .now-card .now-amount span { font-size: 36px; color: #181E4E; }
+    .now-pill { order: 2; align-self: center; margin-top: auto; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 140px; height: 38px; padding: 0; background: #181E4E; color: #fff; font-size: 16px; line-height: 1; }
+    .now-set article:nth-child(2) .now-pill { width: 187px; height: 54px; }
+    .now-set article:nth-child(3) .now-pill { width: 120px; height: 38px; }
     .now-card .now-per, .now-card .now-blurb { text-align: center; color: #737272; }
     .now-page .now-card .now-per, .now-page .now-card .now-blurb { color: #737272; }
     .now-card ul { margin: 16px 0 0; padding: 0; list-style: none; }
@@ -77,21 +83,22 @@
     .now-card li::before { content: ""; width: 14px; height: 14px; border: 2px solid #181E4E; border-radius: 50%; flex: 0 0 14px; background: transparent; }
     .now-card li:nth-child(n+3)::before { background: #181E4E; }
     .now-update { background: #181E4E; padding: 36px 0 48px; position: relative; overflow: hidden; }
-    .now-update-stage { position: relative; min-height: 380px; }
-    .now-update-copy { position: relative; z-index: 1; max-width: 520px; margin: 48px auto; }
-    .now-update h2 { color: #fff; text-align: center; font-size: 32px; }
+    .now-update-stage { position: static; min-height: 480px; }
+    .now-update-copy { position: relative; z-index: 1; max-width: 919px; width: min(919px, 100%); margin: 48px auto; }
+    .now-update p { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .now-update h2 { color: #fff; text-align: center; font-size: 50px; line-height: 60px; width: 919px; max-width: 100%; margin-left: auto; margin-right: auto; }
     .now-update p { color: #fff; text-align: center; }
     .now-face { position: absolute; border-radius: 50%; object-fit: cover; }
-    .now-face-1 { width: 78px; height: 78px; top: 8px; left: 0; }
-    .now-face-2 { width: 56px; height: 56px; top: 42%; left: 4%; }
-    .now-face-3 { width: 70px; height: 70px; bottom: 18px; left: 16%; }
-    .now-face-4 { width: 64px; height: 64px; bottom: 0; left: 34%; }
-    .now-face-5 { width: 92px; height: 92px; top: 0; right: 0; }
-    .now-face-6 { width: 62px; height: 62px; top: 46%; right: 2%; }
-    .now-face-7 { width: 80px; height: 80px; bottom: 12px; right: 14%; }
+    .now-face-1 { width: 97px; height: 98px; top: 62px; left: -175px; }
+    .now-face-2 { width: 64px; height: 64px; top: 225px; left: -175px; }
+    .now-face-3 { width: 96px; height: 96px; top: 213px; left: -28px; }
+    .now-face-4 { width: 96px; height: 96px; top: 363px; left: -147px; }
+    .now-face-5 { width: 139px; height: 139px; top: 20px; left: 1301px; }
+    .now-face-6 { width: 95px; height: 94px; top: 194px; left: 1180px; }
+    .now-face-7 { width: 116px; height: 115px; top: 353px; left: 1296px; }
     .now-mail { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; max-width: 520px; margin: 22px auto 0; background: #fff; }
     .now-mail input { flex: 1 1 auto; min-width: 0; border: 0; padding: 12px 14px; color: #181E4E; }
-    .now-mail button.now-navy { flex: 0 0 auto; white-space: nowrap; border-radius: 0; }
+    .now-mail button.now-navy { flex: 0 0 auto; white-space: nowrap; border-radius: 0; box-sizing: border-box; width: 249px; height: 58px; padding: 0; font-size: 16px; border: 1px solid #61efb3; }
     .now-footer { background: #10142b; color: #fff; padding: 48px 0 18px; }
     .now-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px; }
     .now-footer h3, .now-footer p, .now-footer a, .now-footer li { color: #fff; }
@@ -106,17 +113,26 @@
     .now-page .now-legal p, .now-page .now-legal a { color: #c9c9d4; font-size: 12px; }
     @media (max-width: 900px) {
         .now-hero-grid { grid-template-columns: 1fr; }
-        .now-week, .now-eps, .now-reg, .now-set, .now-footer-grid, .now-logos { grid-template-columns: 1fr 1fr; }
+        .now-reg, .now-set, .now-footer-grid, .now-logos { grid-template-columns: 1fr 1fr; }
+        .now-week, .now-eps { grid-template-columns: 1fr; }
+        .now-week img.now-cover { width: min(257px, 100%); height: 350px; margin: 0 auto; }
+        .now-eps img { width: min(337px, 100%); height: 350px; margin: 0 auto; }
         #now-weekly:checked ~ .now-set-weekly, #now-monthly:checked ~ .now-set-monthly { grid-template-columns: 1fr; }
-        .now-hero h1 { font-size: 32px; line-height: 1.2; color: #fff; }
-        .now-hero-photo { width: min(260px, 72%); margin: 12px auto 0; align-items: center; }
+        .now-hero h1 { font-size: 32px; line-height: 1.2; width: 335px; max-width: 100%; color: #fff; }
+        .now-hero-photo { width: 335px; max-width: 100%; margin: 12px auto 0; }
+        .now-hero-photo img.now-host { width: 335px; max-width: 100%; height: 550px; }
+        .now-player { position: static; width: 335px; max-width: 100%; height: 63px; top: auto; }
         .now-legal { display: grid; }
-        .now-bar { display: flex; flex-wrap: nowrap; }
-        .now-nav { display: none; }
-        .now-toggle { display: inline-flex; }
-        #now-menu:checked ~ .now-nav { display: flex; position: absolute; top: 74px; left: 0; right: 0; z-index: 4; flex-direction: column; gap: 12px; padding: 14px 20px 18px; background: #181E4E; }
-        .now-header .now-btn.now-green, .now-hero-actions .now-btn { width: auto; max-width: none; }
-        .now-face-1, .now-face-2, .now-face-3, .now-face-4, .now-face-5, .now-face-6, .now-face-7 { width: 46px; height: 46px; }
+        .now-bar { display: flex; flex-direction: column; align-items: center; flex-wrap: nowrap; min-height: 0; gap: 17px; padding: 17px 0 12px; }
+        .now-nav, .now-nav li, .now-nav a { display: none; width: 0; height: 0; min-width: 0; overflow: hidden; padding: 0; margin: 0; }
+        .now-toggle { display: inline-flex; width: 56px; height: 49px; border: 1px solid #61efb3; color: #61efb3; font-size: 24px; box-sizing: border-box; }
+        #now-menu:checked ~ .now-nav, #now-menu:checked ~ .now-nav a { display: none; width: 0; height: 0; }
+        .now-header .now-btn.now-green { width: 218px; height: 58px; max-width: 100%; font-size: 20px; }
+        .now-mail button.now-navy { width: min(325px, 100%); }
+        .now-update-stage { display: flex; flex-direction: column; align-items: center; min-height: 0; gap: 22px; }
+        .now-update-copy { order: -1; margin: 0 auto; }
+        .now-face { position: static; left: auto; top: auto; right: auto; bottom: auto; }
+        .now-update h2 { width: auto; }
     }
 </style>
 @endsection
@@ -234,14 +250,14 @@
                 <label for="now-monthly">Monthly</label>
             </div>
             <div class="now-set now-set-weekly">
-                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount">$80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount">$120</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount">$260</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount"><span>$</span>80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount"><span>$</span>120</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount"><span>$</span>260</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
             </div>
             <div class="now-set now-set-monthly">
-                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount">$80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount">$120</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
-                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount">$260</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Basic Plan</span><p class="now-amount"><span>$</span>80</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption to use the basic feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Premium Plan</span><p class="now-amount"><span>$</span>120</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, eddition to the basic, You buy a subscriiption of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
+                <article class="now-card"><span class="now-pill">Popular</span><p class="now-amount"><span>$</span>260</p><p class="now-per">Per Month</p><p class="now-blurb">In This Case, You buy a subscriiption feutuers of The padio.</p><ul><li>Listen Padio Podcasts</li><li>Cusomer</li><li>Listen Premium Podcasts</li><li>Publish Podcasts</li></ul></article>
             </div>
         </div>
     </section>
