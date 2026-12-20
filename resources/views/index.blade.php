@@ -118,7 +118,7 @@
         .now-week img.now-cover { width: min(257px, 100%); height: 350px; margin: 0 auto; }
         .now-eps img { width: min(337px, 100%); height: 350px; margin: 0 auto; }
         #now-weekly:checked ~ .now-set-weekly, #now-monthly:checked ~ .now-set-monthly { grid-template-columns: 1fr; }
-        .now-hero h1 { font-size: 32px; line-height: 1.2; width: 335px; max-width: 100%; color: #fff; }
+        .now-hero h1 { font-size: 28px; line-height: 1.25; width: auto; max-width: 100%; color: #fff; }
         .now-hero-photo { width: 335px; max-width: 100%; margin: 12px auto 0; }
         .now-hero-photo img.now-host { width: 335px; max-width: 100%; height: 550px; }
         .now-player { position: static; width: 335px; max-width: 100%; height: 63px; top: auto; }
