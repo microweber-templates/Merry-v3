@@ -138,6 +138,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 <div class="now-page">
     <header class="now-header now-on-navy">
         <div class="now-wrap now-bar">
@@ -304,5 +305,6 @@
             <p>Website Builder by Microweber</p>
         </div>
     </footer>
+</div>
 </div>
 @endsection

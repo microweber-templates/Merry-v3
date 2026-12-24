@@ -152,6 +152,7 @@ description: NOWDKIES episode list.
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 
 <div class="now-page">
     <header class="now-header now-on-navy">
@@ -264,5 +265,6 @@ description: NOWDKIES episode list.
             <p>Website Builder by Microweber</p>
         </div>
     </footer>
+</div>
 </div>
 @endsection
