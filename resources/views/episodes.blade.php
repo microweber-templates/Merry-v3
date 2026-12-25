@@ -189,25 +189,25 @@ description: NOWDKIES episode list.
     <section class="now-block" id="platform">
         <div class="now-wrap">
             <h2>Top Podcast For This Week</h2>
-            <p class="now-muted">Sed ut perspiciais unde omnish iste natus error sit voluptatemaccusantium.</p>
+            <p class="now-muted">The episodes our listeners played, shared and talked about most.</p>
             <div class="now-week">
                 <article>
                     <img class="now-cover" src="{{ template_asset('img/now/week-1.png') }}" alt="Host recording at a yellow desk">
                     <img class="now-wave" src="{{ template_asset('img/now/wave.png') }}" alt="">
-                    <h3>Because ownership osn’t the goal of love, but sincerity is.</h3>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard…</p>
+                    <h3>Because ownership isn’t the goal of love, but sincerity is.</h3>
+                    <p>An honest conversation about commitment, trust and what really keeps people together.</p>
                 </article>
                 <article>
                     <img class="now-cover" src="{{ template_asset('img/now/week-2.png') }}" alt="Two people at a studio microphone">
                     <img class="now-wave" src="{{ template_asset('img/now/wave.png') }}" alt="">
                     <h3>Thank You, it was a beautiful ride with You.</h3>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard…</p>
+                    <p>Our season finale looks back on a year of guests, stories and lessons learned.</p>
                 </article>
                 <article>
                     <img class="now-cover" src="{{ template_asset('img/now/week-3.png') }}" alt="Host speaking into a round microphone">
                     <img class="now-wave" src="{{ template_asset('img/now/wave.png') }}" alt="">
                     <h3>Dating app: I know it’s virtual, But it’s also real.</h3>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard…</p>
+                    <p>How online connections shape real relationships, and where to draw the line.</p>
                 </article>
             </div>
             <div class="now-center"><a class="now-btn now-navy" href="{{ site_url() }}episodes">Explore more</a></div>
@@ -218,13 +218,13 @@ description: NOWDKIES episode list.
             <h2 style="text-align:center">Our Latest Episodes</h2>
             <div class="now-eps">
                 <article><img src="{{ template_asset('img/now/ep-1.png') }}" alt=""><h3>What The Best Money Pros Do (And You Should Too)</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-2.png') }}" alt=""><h3>How to Explain Metavetse To A Five-Year-Old</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-3.png') }}" alt=""><h3>Don’t Make This Silly Mistake With You Branding.</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-4.png') }}" alt=""><h3>Why You Should Forget About Imporoving Your&gt;..</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-2.png') }}" alt=""><h3>How to Explain the Metaverse To A Five-Year-Old</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-3.png') }}" alt=""><h3>Don’t Make This Silly Mistake With Your Branding.</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-4.png') }}" alt=""><h3>Why You Should Forget About Improving Your Skills</h3><small>21 Nov 2022</small></article>
                 <article><img src="{{ template_asset('img/now/ep-5.png') }}" alt=""><h3>The Intermediate Guide to Personality</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-6.png') }}" alt=""><h3>How to Win Big IIn The Finance Industey.</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-7.png') }}" alt=""><h3>4 Lessons From People Who TRetired In Their 30s.</h3><small>21 Nov 2022</small></article>
-                <article><img src="{{ template_asset('img/now/ep-8.png') }}" alt=""><h3>What The Best Money Pros Do(and You Should Too</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-6.png') }}" alt=""><h3>How to Win Big In The Finance Industry.</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-7.png') }}" alt=""><h3>4 Lessons From People Who Retired In Their 30s.</h3><small>21 Nov 2022</small></article>
+                <article><img src="{{ template_asset('img/now/ep-8.png') }}" alt=""><h3>What The Best Money Pros Do (And You Should Too)</h3><small>21 Nov 2022</small></article>
             </div>
             <div class="now-center"><a class="now-btn now-navy" href="{{ site_url() }}episodes">All Episodes</a></div>
         </div>
@@ -232,11 +232,11 @@ description: NOWDKIES episode list.
     <section class="now-block">
         <div class="now-wrap now-reg">
             <div>
-                <h2>Regiater To Listen To You Favorite Podcast.</h2>
-                <p class="now-muted">Sed Ut Perspiciatis unde omnis iste natus error sit voluptatem we denounce with righteous indignation and dislike men who are so beguiled and demoralized</p>
+                <h2>Register To Listen To Your Favorite Podcast.</h2>
+                <p class="now-muted">Create a free account to follow your favourite shows, save episodes for later and pick up where you left off on any device.</p>
                 <div class="now-stats">
                     <div><strong>2K+</strong><span>Podcasts</span></div>
-                    <div><strong>10K+</strong><span>Actice Users</span></div>
+                    <div><strong>10K+</strong><span>Active Users</span></div>
                     <div><strong>190K+</strong><span>Podcasters</span></div>
                 </div>
             </div>
@@ -247,7 +247,7 @@ description: NOWDKIES episode list.
         <div class="now-wrap now-footer-grid">
             <div>
                 <a class="now-brand" href="{{ site_url() }}"><span class="now-mark">)))</span> NOWDKIES</a>
-                <p>This text is set by default and is suitable for edit in real time.</p>
+                <p>Conversations about work, careers and the people behind them.</p>
                 <div class="now-social">
                     <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a>
                     <a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7.4c-.6.3-1.2.4-1.9.5.7-.4 1.2-1 1.4-1.8-.6.4-1.3.7-2.1.8A3.2 3.2 0 0 0 12 9.3c0 .3 0 .5.1.7-2.7-.1-5.1-1.4-6.7-3.4-.3.5-.4 1-.4 1.6 0 1.1.6 2.1 1.4 2.7-.5 0-1-.2-1.5-.4v.1c0 1.6 1.1 2.9 2.6 3.2-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.3 1.6 2.2 3 2.3A6.5 6.5 0 0 1 4 17.6 9.1 9.1 0 0 0 9 19c6 0 9.3-5 9.3-9.3v-.4c.6-.5 1.2-1.1 1.7-1.9z"/></svg></a>
